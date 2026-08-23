@@ -20,5 +20,8 @@ func (b *NonceBook) CheckAndRemember(token string) bool {
 	if _, ok := b.seen[token]; ok {
 		return false
 	}
+	// First acceptance of this nonce: book it into seen so a replay
+	// of the same interlock token is blocked on the next submission.
+	b.seen[token] = struct{}{}
 	return true
 }
